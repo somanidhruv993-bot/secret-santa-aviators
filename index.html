@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050b1f" />
+  <title>Secret Santa For Aviators</title>
+  <meta name="description" content="Secret Santa For Aviators - find out who you're gifting this Christmas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <button id="muteBtn" class="mute" type="button" aria-label="Mute sound" aria-pressed="false">
+    <svg class="ico-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg class="ico-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+  </button>
+
+  <!-- ============ 1. INTRO ============ -->
+  <main id="intro" class="screen active">
+    <div class="intro-scene">
+      <div class="glow"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+
+      <div class="plane-wrap" id="planeWrap">
+        <div class="plane-bob">
+          <div class="contrail"><i></i><i></i><i></i></div>
+          <svg class="plane" viewBox="0 0 920 360" role="img" aria-label="Passenger aircraft with Santa waving on top">
+            <defs>
+              <linearGradient id="fus" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="0.55" stop-color="#e9eef7"/>
+                <stop offset="1" stop-color="#aeb9cf"/>
+              </linearGradient>
+              <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e3e9f4"/>
+                <stop offset="1" stop-color="#8e9bb5"/>
+              </linearGradient>
+              <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8283c"/>
+                <stop offset="1" stop-color="#a50f22"/>
+              </linearGradient>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#f6c453"/>
+                <stop offset="0.5" stop-color="#ffe9a0"/>
+                <stop offset="1" stop-color="#f0b429"/>
+              </linearGradient>
+              <radialGradient id="eng" cx="0.35" cy="0.5" r="0.7">
+                <stop offset="0" stop-color="#f4f7fc"/>
+                <stop offset="1" stop-color="#8794ad"/>
+              </radialGradient>
+              <radialGradient id="lightRed"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lightGreen"><stop offset="0" stop-color="#4dff88"/><stop offset="1" stop-color="#4dff88" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lightWhite"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+              <clipPath id="fusClip">
+                <path d="M120 190 C120 152 200 142 300 142 L700 142 C790 142 858 176 872 205 C858 230 800 246 700 246 L260 246 C190 246 130 236 120 190 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- far wing -->
+            <path d="M520 226 L470 160 L520 156 L610 224 Z" fill="#8a97b0"/>
+            <!-- far stabilizer -->
+            <path d="M170 196 L110 150 L150 148 L230 192 Z" fill="#8a97b0"/>
+
+            <!-- vertical tail -->
+            <path d="M138 196 L64 62 L128 62 L240 152 Z" fill="url(#tail)"/>
+            <path d="M118 150 L84 88 L116 88 L170 150 Z" fill="url(#gold)" opacity="0.9"/>
+            <path d="M98 112 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff" opacity="0.95" transform="translate(-4,-14) scale(0.9)"/>
+
+            <!-- near stabilizer -->
+            <path d="M150 214 L62 252 L104 256 L228 222 Z" fill="url(#wing)"/>
+
+            <!-- fuselage -->
+            <path d="M120 190 C120 152 200 142 300 142 L700 142 C790 142 858 176 872 205 C858 230 800 246 700 246 L260 246 C190 246 130 236 120 190 Z" fill="url(#fus)"/>
+            <g clip-path="url(#fusClip)">
+              <rect x="100" y="214" width="800" height="12" fill="#d71f35"/>
+              <rect x="100" y="228" width="800" height="5" fill="url(#gold)"/>
+              <rect x="100" y="236" width="800" height="14" fill="#000" opacity="0.08"/>
+            </g>
+
+            <!-- cockpit + windows -->
+            <path d="M800 168 C822 168 840 178 850 192 L808 192 Z" fill="#1c2b4a"/>
+            <path d="M806 172 C820 172 832 178 840 186 L812 186 Z" fill="#6fb5ff" opacity="0.55"/>
+            <g fill="#26385f" stroke="#c7d0e2" stroke-width="2">
+              <circle cx="290" cy="184" r="9"/><circle cx="324" cy="184" r="9"/><circle cx="358" cy="184" r="9"/>
+              <circle cx="392" cy="184" r="9"/><circle cx="426" cy="184" r="9"/><circle cx="460" cy="184" r="9"/>
+              <circle cx="494" cy="184" r="9"/><circle cx="528" cy="184" r="9"/><circle cx="562" cy="184" r="9"/>
+              <circle cx="596" cy="184" r="9"/><circle cx="630" cy="184" r="9"/><circle cx="664" cy="184" r="9"/>
+              <circle cx="698" cy="184" r="9"/><circle cx="732" cy="184" r="9"/><circle cx="766" cy="184" r="9"/>
+            </g>
+            <g class="win-glow" fill="#ffd978">
+              <circle cx="290" cy="184" r="6"/><circle cx="324" cy="184" r="6"/><circle cx="358" cy="184" r="6"/>
+              <circle cx="392" cy="184" r="6"/><circle cx="426" cy="184" r="6"/><circle cx="460" cy="184" r="6"/>
+              <circle cx="494" cy="184" r="6"/><circle cx="528" cy="184" r="6"/><circle cx="562" cy="184" r="6"/>
+              <circle cx="596" cy="184" r="6"/><circle cx="630" cy="184" r="6"/><circle cx="664" cy="184" r="6"/>
+              <circle cx="698" cy="184" r="6"/><circle cx="732" cy="184" r="6"/><circle cx="766" cy="184" r="6"/>
+            </g>
+            <text x="400" y="214" font-family="Poppins, sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill="#fff" opacity="0">SANTA AIR</text>
+            <path d="M242 156 h30 M290 156 h24" stroke="#c7d0e2" stroke-width="1.5" opacity="0.5"/>
+
+            <!-- engine + near wing -->
+            <path d="M450 240 L322 336 L396 342 L590 246 Z" fill="url(#wing)"/>
+            <path d="M450 240 L322 336 L340 337 L470 244 Z" fill="#fff" opacity="0.35"/>
+            <path d="M322 336 L296 316 L324 322 Z" fill="#c9d2e4"/>
+            <g>
+              <path d="M468 262 L505 262 L505 300 L468 300 Z" fill="#7d8aa5"/>
+              <ellipse cx="450" cy="288" rx="52" ry="26" fill="url(#eng)"/>
+              <ellipse cx="408" cy="288" rx="14" ry="22" fill="#2a3552"/>
+              <ellipse cx="408" cy="288" rx="7" ry="12" fill="#0f1730"/>
+              <path d="M424 288 H474" stroke="#d71f35" stroke-width="5" opacity="0.9"/>
+            </g>
+
+            <!-- Santa gift sack -->
+            <g transform="translate(468 118)">
+              <path d="M0 24 C-6 6 4 -6 18 -6 C32 -6 42 6 36 24 Z" fill="#8a5a2b"/>
+              <path d="M8 -4 C12 -14 24 -14 28 -4" fill="none" stroke="#c9974f" stroke-width="3"/>
+              <rect x="12" y="-18" width="12" height="12" fill="#e8283c"/>
+              <path d="M18 -18 v12 M12 -12 h12" stroke="#ffe9a0" stroke-width="2"/>
+            </g>
+
+            <!-- SANTA sitting on top -->
+            <g class="santa" transform="translate(560 142)">
+              <!-- legs along the fuselage, boots forward -->
+              <path d="M-6 -4 C20 -14 52 -14 70 -6 L70 6 C50 4 20 4 -6 6 Z" fill="#d71f35"/>
+              <rect x="62" y="-12" width="14" height="20" rx="6" fill="#fff"/>
+              <path d="M70 -14 h24 c6 0 8 6 8 12 v8 h-32 z" fill="#1b1b24"/>
+              <!-- body -->
+              <path d="M-26 6 C-30 -34 -22 -64 0 -70 C22 -64 30 -34 24 6 Z" fill="#e8283c"/>
+              <path d="M-26 6 H24 v6 H-26 z" fill="#fff"/>
+              <rect x="-27" y="-18" width="52" height="9" fill="#17171f"/>
+              <rect x="-6" y="-20" width="14" height="13" rx="2" fill="none" stroke="#f6c453" stroke-width="3"/>
+              <path d="M0 -68 V6" stroke="#fff" stroke-width="7" opacity="0.9"/>
+              <!-- back arm -->
+              <path d="M-14 -52 C-30 -40 -34 -26 -28 -16" stroke="#c81e32" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <circle cx="-28" cy="-14" r="7.5" fill="#fff"/>
+              <!-- head -->
+              <circle cx="0" cy="-92" r="22" fill="#f2c29b"/>
+              <ellipse cx="-13" cy="-86" rx="5" ry="3.2" fill="#ee8f8f" opacity="0.65"/>
+              <ellipse cx="13" cy="-86" rx="5" ry="3.2" fill="#ee8f8f" opacity="0.65"/>
+              <circle cx="-8" cy="-96" r="2.6" fill="#1c1c24"/>
+              <circle cx="8" cy="-96" r="2.6" fill="#1c1c24"/>
+              <circle cx="-7.2" cy="-96.8" r="0.9" fill="#fff"/>
+              <circle cx="8.8" cy="-96.8" r="0.9" fill="#fff"/>
+              <circle cx="0" cy="-90" r="4" fill="#e9a283"/>
+              <!-- beard -->
+              <path d="M-22 -92 C-26 -60 -6 -56 0 -52 C6 -56 26 -60 22 -92 C14 -80 8 -80 0 -82 C-8 -80 -14 -80 -22 -92 Z" fill="#fff"/>
+              <path d="M-6 -78 C-2 -72 2 -72 6 -78 C2 -75 -2 -75 -6 -78 Z" fill="#d86b72"/>
+              <path d="M-12 -83 C-6 -79 6 -79 12 -83" stroke="#f3f3f8" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- hat -->
+              <path d="M-23 -104 C-22 -132 10 -146 40 -118 C24 -120 14 -112 14 -104 Z" fill="#e8283c"/>
+              <rect x="-26" y="-111" width="52" height="12" rx="6" fill="#fff"/>
+              <circle cx="42" cy="-117" r="7.5" fill="#fff"/>
+              <!-- waving arm -->
+              <g class="wave" style="transform-origin:14px -52px">
+                <path d="M14 -52 C32 -64 42 -82 44 -100" stroke="#e8283c" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <circle cx="44" cy="-104" r="8.5" fill="#fff"/>
+                <path d="M40 -110 v-6 M44 -111 v-7 M48 -110 v-6" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- navigation lights -->
+            <g>
+              <circle class="nav red" cx="296" cy="318" r="22" fill="url(#lightRed)"/>
+              <circle cx="298" cy="322" r="4.5" fill="#ff4b4b"/>
+              <circle class="nav green blink2" cx="110" cy="252" r="20" fill="url(#lightGreen)"/>
+              <circle cx="110" cy="252" r="4" fill="#58ff92"/>
+              <circle class="strobe" cx="66" cy="64" r="26" fill="url(#lightWhite)"/>
+              <circle class="strobe" cx="66" cy="64" r="4.5" fill="#fff"/>
+              <circle class="beacon" cx="420" cy="141" r="20" fill="url(#lightRed)"/>
+              <circle class="beacon" cx="420" cy="141" r="4.5" fill="#ff4b4b"/>
+              <circle class="strobe s2" cx="870" cy="205" r="22" fill="url(#lightWhite)"/>
+              <circle class="landing" cx="868" cy="206" r="5" fill="#fff6c9"/>
+            </g>
+          </svg>
+          <div class="sparkles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-copy">
+      <h1 class="hohoho">HO! HO! HO!<br />MERRY CHRISTMAS, AVIATORS!</h1>
+      <p class="brand">SECRET SANTA FOR AVIATORS</p>
+      <button id="enterBtn" class="cta" type="button"><span>ENTER THE CHRISTMAS HANGAR</span></button>
+    </div>
+  </main>
+
+  <!-- ============ 2. SELECTION ============ -->
+  <main id="select" class="screen">
+    <div class="select-card">
+      <div class="badge" aria-hidden="true">&#127877;</div>
+      <h2>CHOOSE YOUR SECRET SANTA</h2>
+      <p class="sub">Select your name and discover who you're gifting this Christmas!</p>
+
+      <label class="sr-only" for="nameSelect">Your name</label>
+      <div class="select-wrap">
+        <select id="nameSelect" required>
+          <option value="" disabled selected>Select your name...</option>
+        </select>
+      </div>
+
+      <button id="revealBtn" class="cta cta-red" type="button"><span>REVEAL MY SANTA</span></button>
+      <p id="formMsg" class="form-msg" role="alert" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <!-- ============ 3. REVEAL ============ -->
+  <div id="reveal" class="reveal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+    <div class="reveal-inner">
+      <p id="revealTitle" class="reveal-lead">HO! HO! HO!<br /><span>Your Secret Santa gift is for...</span></p>
+      <div class="drum" id="drum" aria-hidden="true"><i></i><i></i><i></i></div>
+      <figure class="reveal-card" id="revealCard">
+        <img id="revealImg" alt="" width="720" height="960" decoding="async" />
+        <figcaption id="revealName" class="reveal-name"></figcaption>
+      </figure>
+      <p class="merry" id="merry">MERRY CHRISTMAS!</p>
+      <button id="closeBtn" class="cta cta-ghost" type="button"><span>BACK TO HOME</span></button>
+    </div>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+  </div>
+
+  <audio id="laugh" preload="auto" playsinline src="assets/audio/santa-laugh.mp3"></audio>
+  <script src="js/app.js"></script>
+</body>
+</html>
